@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faceless Reels Lab, Meta Ads Strategic Foundation | Your Marketing Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #00C49A;
+  --teal-dim: rgba(0,196,154,0.12);
+  --teal-border: rgba(0,196,154,0.22);
+  --bg: #080d0b;
+  --bg2: #0c1410;
+  --surface: #111a15;
+  --surface2: #172119;
+  --border: rgba(255,255,255,0.06);
+  --text: #e6ede9;
+  --muted: #6b8a77;
+  --muted2: #4a6357;
+  --red: #ff4d4d;
+  --amber: #f5a623;
+  --green: #00e676;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+/* NAV */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(8,13,11,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; }
+.nav-diamond {
+  width: 20px; height: 20px; background: var(--teal);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); flex-shrink: 0;
+}
+.nav-name {
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
+}
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-link {
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  text-decoration: none; padding: 4px 10px; border-radius: 20px;
+  transition: all 0.2s; border: 1px solid transparent; white-space: nowrap;
+}
+.nav-link:hover { color: var(--teal); border-color: var(--teal-border); background: var(--teal-dim); }
+.nav-link.active { color: var(--teal); background: var(--teal-dim); border-color: var(--teal-border); }
+
+/* LAYOUT */
+.page { padding-top: 56px; }
+section { max-width: 1120px; margin: 0 auto; padding: 80px 40px; }
+section + section { border-top: 1px solid var(--border); }
+
+/* TYPOGRAPHY */
+.eyebrow {
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--teal);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--teal); flex-shrink: 0; }
+
+h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(44px, 6vw, 72px); color: var(--white); }
+h2 { font-size: clamp(30px, 4vw, 44px); color: var(--white); margin-bottom: 40px; }
+h3 { font-size: 22px; color: var(--white); margin-bottom: 16px; }
+h4 {
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px;
+}
+p { color: var(--muted); line-height: 1.8; }
+p + p { margin-top: 12px; }
+strong { color: var(--text); font-weight: 600; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px 32px; }
+.card.teal { border-color: var(--teal-border); background: rgba(0,196,154,0.04); }
+.card.red { border-color: rgba(255,77,77,0.25); background: rgba(255,77,77,0.03); }
+.card.amber { border-color: rgba(245,166,35,0.25); background: rgba(245,166,35,0.03); }
+.card.green { border-color: rgba(0,230,118,0.2); background: rgba(0,230,118,0.02); }
+
+/* GRID */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* STAT BOX */
+.stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; }
+.stat-val { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--white); line-height: 1; margin-bottom: 4px; }
+.stat-val.t { color: var(--teal); }
+.stat-val.r { color: var(--red); }
+.stat-val.a { color: var(--amber); }
+.stat-val.g { color: var(--green); }
+.stat-label { font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+.stat-sub { font-size: 12px; color: var(--muted2); margin-top: 4px; }
+
+/* BADGE */
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.badge.critical { background: rgba(255,77,77,0.15); color: var(--red); }
+.badge.high { background: rgba(245,166,35,0.15); color: var(--amber); }
+.badge.medium { background: rgba(0,196,154,0.12); color: var(--teal); }
+.badge.good { background: rgba(0,230,118,0.12); color: var(--green); }
+.badge .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.badge.pulse .dot { animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* TABLE */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+.data-table td { padding: 11px 14px; font-size: 13px; color: var(--text); border-bottom: 1px solid rgba(255,255,255,0.03); vertical-align: middle; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
+.data-table .good { color: var(--green); font-weight: 600; }
+.data-table .bad { color: var(--red); font-weight: 600; }
+.data-table .ok { color: var(--amber); font-weight: 600; }
+.data-table .dim { color: var(--muted); }
+.roas-pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.roas-g { background: rgba(0,230,118,0.12); color: var(--green); }
+.roas-a { background: rgba(245,166,35,0.15); color: var(--amber); }
+.roas-r { background: rgba(255,77,77,0.12); color: var(--red); }
+
+/* LIST */
+ul.check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+ul.check-list li { padding-left: 20px; position: relative; font-size: 13px; color: var(--muted); line-height: 1.6; }
+ul.check-list li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 12px; }
+ul.check-list li strong { color: var(--text); }
+ul.check-list.red li::before { color: var(--red); content: '✗'; }
+ul.check-list.amber li::before { color: var(--amber); content: '!'; }
+ul.check-list.green li::before { color: var(--green); content: '✓'; }
+ul.check-list.num { counter-reset: lc; }
+ul.check-list.num li::before { content: counter(lc); counter-increment: lc; font-family: 'Syne',sans-serif; font-size: 10px; font-weight: 800; width: 16px; height: 16px; background: var(--teal); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; top: 2px; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+/* HIGHLIGHT */
+.highlight { background: var(--teal-dim); border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: 16px 20px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.highlight strong { color: var(--text); }
+.highlight.red { background: rgba(255,77,77,0.06); border-color: var(--red); }
+.highlight.amber { background: rgba(245,166,35,0.06); border-color: var(--amber); }
+
+/* BAR */
+.bar-wrap { display: flex; align-items: center; gap: 10px; }
+.bar-track { flex: 1; height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2px; background: var(--teal); }
+.bar-fill.r { background: var(--red); }
+.bar-fill.a { background: var(--amber); }
+.bar-pct { font-size: 11px; color: var(--muted); min-width: 36px; text-align: right; }
+
+/* TIMELINE */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 0; width: 1px; background: linear-gradient(180deg, var(--teal) 0%, transparent 100%); }
+.tl-item { position: relative; padding-bottom: 28px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; left: -28px; top: 4px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--teal); background: var(--bg); display: flex; align-items: center; justify-content: center; }
+.tl-dot.done { background: var(--teal); }
+.tl-dot.active { background: rgba(0,196,154,0.2); animation: tl-pulse 2s infinite; }
+@keyframes tl-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(0,196,154,0.4)} 50%{box-shadow:0 0 0 5px rgba(0,196,154,0)} }
+.tl-dot-inner { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+.tl-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.tl-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.5px; }
+.tl-status { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+.tl-status.done { background: rgba(0,230,118,0.12); color: var(--green); }
+.tl-status.active { background: rgba(245,166,35,0.15); color: var(--amber); }
+.tl-status.pending { background: var(--surface); color: var(--muted); }
+.tl-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.tl-body strong { color: var(--text); }
+
+/* COVER */
+#cover { min-height: calc(100vh - 56px); display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 80px; padding-bottom: 80px; border-top: none; }
+#cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 80% 40%, rgba(0,196,154,0.07) 0%, transparent 70%), radial-gradient(ellipse 30% 40% at 10% 80%, rgba(0,196,154,0.04) 0%, transparent 60%); pointer-events: none; }
+#cover .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,196,154,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,196,154,0.025) 1px, transparent 1px); background-size: 64px 64px; pointer-events: none; }
+.cover-content { position: relative; z-index: 2; max-width: 780px; }
+.cover-meta { display: flex; gap: 40px; margin-top: 52px; padding-top: 40px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 3px; }
+.cover-meta-label { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted2); }
+.cover-meta-val { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); }
+.cover-bg-text { position: absolute; right: -20px; bottom: -40px; font-family: 'DM Serif Display', serif; font-size: 220px; color: rgba(0,196,154,0.04); line-height: 1; pointer-events: none; user-select: none; z-index: 1; }
+.status-row { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+
+/* TWO-COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.two-col.asym { grid-template-columns: 1.4fr 0.6fr; }
+.two-col.asym-r { grid-template-columns: 0.6fr 1.4fr; }
+
+/* PHASE CARDS */
+.phase-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.phase-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 20px; }
+.phase-card.active { border-color: var(--teal-border); background: rgba(0,196,154,0.03); }
+.phase-num { font-family: 'DM Serif Display', serif; font-size: 44px; color: var(--teal); opacity: 0.18; line-height: 1; margin-bottom: 4px; }
+.phase-tag { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #000; background: var(--teal); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
+.phase-tag.p2 { background: var(--amber); }
+.phase-tag.p3 { background: transparent; color: var(--teal); border: 1px solid var(--teal-border); }
+.phase-tag.p4 { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.phase-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--white); margin-bottom: 4px; letter-spacing: 0.3px; }
+.phase-timeline { font-size: 11px; color: var(--muted2); margin-bottom: 14px; }
+.phase-kpi { font-size: 11px; color: var(--teal); font-weight: 600; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* FUNNEL */
+.funnel-viz { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+.funnel-step { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+.funnel-step::after { content: '↓'; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); color: var(--muted2); font-size: 14px; z-index: 2; }
+.funnel-step:last-child::after { display: none; }
+.funnel-label { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text); }
+.funnel-num { font-family: 'DM Serif Display', serif; font-size: 28px; line-height: 1; }
+.funnel-rate { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.funnel-gap { height: 20px; }
+
+/* CREATIVE */
+.creative-row { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 0; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 13px; align-items: center; }
+.creative-row.head { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 8px 16px 10px; border-bottom: 1px solid var(--border); }
+.creative-row:last-child { border-bottom: none; }
+.cname { font-weight: 500; color: var(--text); }
+.csub { font-size: 11px; color: var(--muted2); margin-top: 2px; }
+.cval { text-align: right; }
+
+/* VERDICT */
+.verdict { background: linear-gradient(135deg, rgba(0,196,154,0.07) 0%, rgba(0,196,154,0.02) 100%); border: 1px solid var(--teal-border); border-radius: 12px; padding: 28px 32px; display: flex; gap: 20px; align-items: flex-start; }
+.verdict-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+.verdict-body h3 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--teal); margin-bottom: 8px; }
+.verdict-body p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.verdict-body p strong { color: var(--text); }
+
+/* FIX ROW */
+.fix-row { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.fix-row:last-child { border-bottom: none; }
+.fix-tag { font-family: 'Syne', sans-serif; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+.fix-tag.now { background: rgba(255,77,77,0.2); color: var(--red); }
+.fix-tag.week { background: rgba(245,166,35,0.15); color: var(--amber); }
+.fix-tag.month { background: rgba(0,196,154,0.1); color: var(--teal); }
+.fix-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.fix-text strong { color: var(--text); }
+
+/* OPPORTUNITIES */
+.opp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.opp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 20px; display: flex; flex-direction: column; }
+.opp-n { font-family: 'DM Serif Display', serif; font-size: 52px; color: var(--teal); opacity: 0.12; line-height: 1; }
+.opp-icon { font-size: 22px; margin-bottom: 8px; }
+.opp-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--white); letter-spacing: 0.5px; margin-bottom: 8px; }
+.opp-body { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; }
+.opp-body strong { color: var(--text); }
+.opp-action { font-size: 11px; color: var(--teal); font-weight: 600; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* ACCOUNT STATUS */
+.account-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.acc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; }
+.acc-card.restricted { border-color: rgba(255,77,77,0.3); background: rgba(255,77,77,0.03); }
+.acc-card.active { border-color: var(--teal-border); background: rgba(0,196,154,0.03); }
+.acc-card.billing { border-color: rgba(245,166,35,0.3); background: rgba(245,166,35,0.03); }
+.acc-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: var(--white); margin-bottom: 2px; }
+.acc-sub { font-size: 11px; color: var(--muted2); margin-bottom: 12px; }
+.acc-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.acc-body strong { color: var(--text); }
+
+/* Trajectory visual (unique to this deck - bar chart for ROAS collapse) */
+.traj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.traj-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 20px; }
+.traj-cell.r { border-color: rgba(255,77,77,0.25); }
+.traj-cell.a { border-color: rgba(245,166,35,0.25); }
+.traj-cell.g { border-color: rgba(0,230,118,0.2); }
+.traj-period { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px; }
+.traj-val { font-family: 'DM Serif Display', serif; font-size: 42px; line-height: 1; margin-bottom: 4px; }
+.traj-val.r { color: var(--red); }
+.traj-val.a { color: var(--amber); }
+.traj-val.g { color: var(--green); }
+.traj-label { font-size: 11px; color: var(--muted); }
+.traj-meta { font-size: 11px; color: var(--muted2); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4, .two-col, .two-col.asym, .two-col.asym-r, .account-grid, .phase-row, .opp-grid, .traj-grid { grid-template-columns: 1fr; }
+  section { padding: 60px 20px; }
+  .topnav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .cover-bg-text { display: none; }
+  .creative-row { grid-template-columns: 1fr 1fr; }
+  .creative-row.head { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+  <div class="nav-brand">
+    <div class="nav-diamond"></div>
+    <span class="nav-name">Your Marketing Partners</span>
+  </div>
+  <div class="nav-links">
+    <a href="#cover" class="nav-link">Overview</a>
+    <a href="#summary" class="nav-link">Summary</a>
+    <a href="#validation" class="nav-link">Data</a>
+    <a href="#performance" class="nav-link">Performance</a>
+    <a href="#creative" class="nav-link">Creative</a>
+    <a href="#funnel" class="nav-link">Funnel</a>
+    <a href="#lp" class="nav-link">Landing Page</a>
+    <a href="#tracking" class="nav-link">Tracking</a>
+    <a href="#competitor" class="nav-link">Competitor</a>
+    <a href="#strategy" class="nav-link">Strategy</a>
+    <a href="#launch" class="nav-link">90 Days</a>
+    <a href="#next" class="nav-link">Next Steps</a>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- COVER -->
+<section id="cover" style="border-top:none;">
+  <div class="grid-bg"></div>
+  <div class="cover-content">
+    <div class="eyebrow">Meta Ads Strategic Foundation</div>
+    <h1>Faceless Reels Lab<br><em style="color:var(--teal)">Pre-Launch Audit & 90-Day Plan</em></h1>
+    <p style="font-size:17px;margin-top:20px;color:var(--muted);">90 days of data. $32,428 spent, 1,307 purchases, blended 2.12x ROAS. But the 7-day window tells a different story. <strong style="color:var(--red);">ROAS has collapsed to 0.66x</strong> with CPA above breakeven. Here is what the data says, what is breaking, and exactly how we run it from go-live.</p>
+    <div class="status-row">
+      <span class="badge critical pulse"><span class="dot"></span>Front-End ROAS 0.66x in the 7-day window vs 1.5x target</span>
+      <span class="badge high pulse"><span class="dot"></span>Click to Purchase rate down 33% week on week</span>
+      <span class="badge high pulse"><span class="dot"></span>CPM $68 at Frequency 1.42, creative burn</span>
+      <span class="badge medium pulse"><span class="dot"></span>Iman Gadzhi challenge launch Apr 26</span>
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><span class="cover-meta-label">Window Analysed</span><span class="cover-meta-val">90d / 30d / 7d</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Total Spend</span><span class="cover-meta-val">$32,428</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Total Purchases</span><span class="cover-meta-val">1,307</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Daily Budget</span><span class="cover-meta-val">$300–500</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Front-End AOV</span><span class="cover-meta-val">$28 (blended)</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Report Date</span><span class="cover-meta-val">20 April 2026</span></div>
+    </div>
+  </div>
+  <div class="cover-bg-text">FRL</div>
+</section>
+
+<!-- EXEC SUMMARY -->
+<section id="summary">
+  <div class="eyebrow">Executive Summary</div>
+  <h2>Executive Summary</h2>
+
+  <div class="grid-4" style="margin-bottom:32px;">
+    <div class="stat-box"><div class="stat-val t">2.12x</div><div class="stat-label">90d Blended ROAS</div><div class="stat-sub">$32,428 → $68,763</div></div>
+    <div class="stat-box"><div class="stat-val a">1.56x</div><div class="stat-label">30d Blended ROAS</div><div class="stat-sub">Slipping below last month</div></div>
+    <div class="stat-box"><div class="stat-val r">0.66x</div><div class="stat-label">7d Blended ROAS</div><div class="stat-sub">Below 0.9x client baseline</div></div>
+    <div class="stat-box"><div class="stat-val">$35.33</div><div class="stat-label">7d Blended CPA</div><div class="stat-sub">Above $32 breakeven</div></div>
+  </div>
+
+  <div class="verdict" style="margin-bottom:32px;">
+    <div style="width:3px; align-self:stretch; background:var(--teal); border-radius:2px; flex-shrink:0;"></div>
+    <div class="verdict-body">
+      <h3>The Diagnosis: Creative Fatigue Masked by a Still-Working Hook</h3>
+      <p>The front-end is not broken at the product or offer layer. The 30d blended CPA of $25.29 is still below the $32 breakeven, and Scaling CBO ran at 2.42x ROAS across 90d. The problem is concentrated, recent, and specific: <strong>Click to Purchase rate fell 33% in seven days</strong> while link CTR actually improved. Clicks are still coming. They are converting less. Three forces are compounding: (1) ad creative has fatigued inside a consolidated ad set carrying 22+ variants where only 2 do 50% of spend, (2) audience is saturating at frequency 1.42 with CPM climbing from $60 to $68 WoW, and (3) the landing page is returning a mobile Performance score of 49 with 6.0s LCP, meaning many of those clicks never get to see the offer. Fix the page, restructure the account, refresh the creative pool with 5 net-new angles, and this account returns to 1.5x+ front-end ROAS inside 30 days, well before Iman Gadzhi's Apr 26 challenge launch reshapes CPMs in this niche.</p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card red">
+      <h4 style="color:var(--red);">Three Things Breaking Now</h4>
+      <ul class="check-list red" style="margin-top:8px;">
+        <li><strong>Click to Purchase down 33% WoW:</strong> clicks up 17.7%, purchases down 21.6%</li>
+        <li><strong>LP mobile Performance 49:</strong> 6.0s LCP, 10.7MB page weight</li>
+        <li><strong>Pareto concentration:</strong> 2 ads do 50% of 30d spend, fatigue risk acute</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h4 style="color:var(--amber);">Three Structural Issues</h4>
+      <ul class="check-list amber" style="margin-top:8px;">
+        <li><strong>One ad set, 17 countries, 22 ads:</strong> budget pools to cheapest CPM geos</li>
+        <li><strong>Ad naming is broken:</strong> "good – Copy – Copy" tells us nothing</li>
+        <li><strong>PageView EMQ 5.2/10:</strong> optimisation signal is undercooked</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <h4 style="color:var(--green);">Three Things Working</h4>
+      <ul class="check-list green" style="margin-top:8px;">
+        <li><strong>Scaling CBO 90d:</strong> 2.42x ROAS on $15,942, 619 purchases</li>
+        <li><strong>Top ad does 1.74x</strong> on $5k+ spend, rankings Average/Above-Above</li>
+        <li><strong>Purchase CAPI EMQ 8.3/10:</strong> money event signal is clean</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DATA VALIDATION -->
+<section id="validation">
+  <div class="eyebrow">Phase 1: Data Integrity</div>
+  <h2>Validation Summary</h2>
+
+  <div class="two-col" style="margin-bottom:24px;">
+    <div>
+      <h4>What Reconciles</h4>
+      <ul class="check-list green" style="margin-top:8px;">
+        <li>Spend ties out perfectly across campaign = ad set = ad level for each window</li>
+        <li>Date ranges match the 90d / 30d / 7d labels exactly</li>
+        <li>Purchase counts match: 1,307 (90d) · 404 (30d) · 69 (7d)</li>
+        <li>Currency consistent USD across all exports</li>
+        <li>Pivot period-over-period spend matches single-period exports</li>
+        <li>Ad-set-level revenue reconciles with campaign-level revenue on 90d file</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Flagged for Transparency</h4>
+      <ul class="check-list amber" style="margin-top:8px;">
+        <li><strong>Attribution mixed on 90d:</strong> three windows coexist (7d-click, 7d/1d-view, 7d/1d/engaged-view). 30d and 7d are clean on a unified window.</li>
+        <li><strong>Reduced column set on 30d/7d campaign files:</strong> full funnel events only available on pivot exports and 90d raw</li>
+        <li><strong>Revenue on 7d window is ROAS-derived:</strong> pivot data gives $1,620 (implies $23.48 AOV, vs $39.56 in 30d, vs client-stated $28). Worth reconciling against Hyros and Stripe.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead><tr><th>Window</th><th>Date Range</th><th>Spend</th><th>Purchases</th><th>Revenue</th><th>Blended ROAS</th><th>Blended CPA</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>90d</strong></td><td class="dim">Jan 20 – Apr 19</td><td>$32,427.90</td><td>1,307</td><td>$68,763.07</td><td><span class="roas-pill roas-g">2.12x</span></td><td class="good">$24.81</td><td><span class="badge good"><span class="dot"></span>Reconciled</span></td></tr>
+      <tr><td><strong>30d</strong></td><td class="dim">Mar 21 – Apr 19</td><td>$10,218.58</td><td>404</td><td>$15,981.11</td><td><span class="roas-pill roas-a">1.56x</span></td><td class="good">$25.29</td><td><span class="badge good"><span class="dot"></span>Reconciled</span></td></tr>
+      <tr><td><strong>7d</strong></td><td class="dim">Apr 13 – Apr 19</td><td>$2,437.43</td><td>69</td><td>$1,619.84</td><td><span class="roas-pill roas-r">0.66x</span></td><td class="bad">$35.33</td><td><span class="badge good"><span class="dot"></span>Reconciled</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight amber" style="margin-top:20px;">
+    <strong>Attribution context:</strong> The working lens throughout this deck is 7-day click, 1-day view, 1-day engaged view, the default on all currently-delivering ad sets. Where the 90d period-over-period contains legacy rows under different windows, we weight toward 30d and 7d comparisons where attribution is consistent.
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section id="performance">
+  <div class="eyebrow">Phase 2: Historical Performance Audit</div>
+  <h2>The Trajectory</h2>
+
+  <h4>Blended Account: ROAS Collapse</h4>
+  <div class="traj-grid" style="margin-top:16px; margin-bottom:24px;">
+    <div class="traj-cell g">
+      <div class="traj-period">90 Days</div>
+      <div class="traj-val g">2.12x</div>
+      <div class="traj-label">$32,428 spend → $68,763 revenue</div>
+      <div class="traj-meta">CPA $24.81, 1,307 purchases, $360/day avg</div>
+    </div>
+    <div class="traj-cell a">
+      <div class="traj-period">30 Days</div>
+      <div class="traj-val a">1.56x</div>
+      <div class="traj-label">$10,219 spend → $15,981 revenue</div>
+      <div class="traj-meta">CPA $25.29, 404 purchases, $341/day avg</div>
+    </div>
+    <div class="traj-cell r">
+      <div class="traj-period">7 Days</div>
+      <div class="traj-val r">0.66x</div>
+      <div class="traj-label">$2,437 spend → $1,620 revenue</div>
+      <div class="traj-meta">CPA $35.33, 69 purchases, $348/day avg</div>
+    </div>
+  </div>
+
+  <div class="highlight red" style="margin-bottom:32px;">
+    <strong>The shape matters more than the numbers.</strong> Daily spend is flat at around $340 to $360 across all windows, so this is not a budget-scaling failure. What has collapsed is efficiency. 90d to 30d to 7d shows ROAS halving (2.12x to 1.56x to 0.66x) and CPA rising 42% ($24.81 to $35.33). The degradation is recent, sharp, and contained to the last 7 days. The prior week (Apr 6 to 12) was still at 1.26x blended, which means the worst has happened inside a seven-day window.
+  </div>
+
+  <h4>Period-Over-Period: The 7-Day Break</h4>
+  <table class="data-table" style="margin-bottom:32px;">
+    <thead><tr><th>Window</th><th>Spend</th><th>Purchases</th><th>Revenue</th><th>ROAS</th><th>CPA</th><th>Change in  ROAS</th></tr></thead>
+    <tbody>
+      <tr><td><strong>90d current</strong> (Jan 20 – Apr 19)</td><td>$32,428</td><td>1,307</td><td>$68,763</td><td><span class="roas-pill roas-g">2.12x</span></td><td>$24.81</td><td class="good">+21% vs prior 90d</td></tr>
+      <tr><td class="dim">Prior 90d (Oct 22 – Jan 19)</td><td class="dim">$19,377</td><td class="dim">897</td><td class="dim">$34,003</td><td class="dim">1.75x</td><td class="dim">$21.60</td><td class="dim">baseline</td></tr>
+      <tr><td><strong>30d current</strong> (Mar 21 to Apr 19)</td><td>$10,219</td><td>404</td><td>$15,981</td><td><span class="roas-pill roas-a">1.56x</span></td><td>$25.29</td><td class="bad">-17% vs prior 30d</td></tr>
+      <tr><td class="dim">Prior 30d (Feb 19 – Mar 20)</td><td class="dim">$10,301</td><td class="dim">445</td><td class="dim">$19,261</td><td class="dim">1.87x</td><td class="dim">$23.15</td><td class="dim">baseline</td></tr>
+      <tr><td><strong>7d current</strong> (Apr 13 – 19)</td><td>$2,437</td><td>69</td><td>$1,620</td><td><span class="roas-pill roas-r">0.66x</span></td><td>$35.33</td><td class="bad">-48% vs prior 7d</td></tr>
+      <tr><td class="dim">Prior 7d (Apr 6 – 12)</td><td class="dim">$2,015</td><td class="dim">99</td><td class="dim">$2,549</td><td class="dim">1.26x</td><td class="dim">$20.36</td><td class="dim">baseline</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Scaling CBO: The Main Engine, Isolated</h4>
+  <table class="data-table" style="margin-bottom:24px;">
+    <thead><tr><th>Window</th><th>Spend</th><th>Purchases</th><th>ROAS</th><th>CPA</th><th>CPM</th><th>Frequency</th></tr></thead>
+    <tbody>
+      <tr><td><strong>90d</strong></td><td>$15,942</td><td>619</td><td><span class="roas-pill roas-g">2.42x</span></td><td class="good">$25.76</td><td>$65.12</td><td>2.34</td></tr>
+      <tr><td><strong>30d</strong></td><td>$5,765</td><td>214</td><td><span class="roas-pill roas-a">1.59x</span></td><td>$26.94</td><td>$66.62</td><td>1.84</td></tr>
+      <tr><td class="dim">Prior 30d</td><td class="dim">$5,206</td><td class="dim">203</td><td class="dim">1.83x</td><td class="dim">$25.65</td><td class="dim">$66.62</td><td class="dim">2.02</td></tr>
+      <tr><td><strong>7d</strong></td><td>$1,310</td><td>40</td><td><span class="roas-pill roas-r">0.80x</span></td><td class="bad">$32.75</td><td class="bad">$68.16</td><td>1.42</td></tr>
+      <tr><td class="dim">Prior 7d</td><td class="dim">$1,087</td><td class="dim">51</td><td class="dim">1.38x</td><td class="dim">$21.31</td><td class="dim">$60.57</td><td class="dim">1.42</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-3">
+    <div class="card red">
+      <span class="badge critical" style="margin-bottom:10px;"><span class="dot"></span>Signal 1</span>
+      <h3 style="font-size:16px;">Click→Purchase Rate Fell Off a Cliff</h3>
+      <p style="font-size:13px;"><strong>Scaling CBO:</strong> 4.59% to 3.06% (down 33%). <strong>Testing CBO v1:</strong> 4.20% to 1.93% (down 54%). Link clicks are up, LPV is up, the front of the funnel is healthier. The break is between click and purchase. That means page or offer, not ad.</p>
+    </div>
+    <div class="card amber">
+      <span class="badge high" style="margin-bottom:10px;">Signal 2</span>
+      <h3 style="font-size:16px;">CPM Climbing in the Absence of New Creative</h3>
+      <p style="font-size:13px;">Scaling CBO CPM rose from $60.57 to $68.16 in one week (up 12.5%) while frequency held at 1.42. This is Meta's auction saying the creative pool is tiring against the same audiences, a classic saturation signal even before frequency spikes.</p>
+    </div>
+    <div class="card amber">
+      <span class="badge high" style="margin-bottom:10px;">Signal 3</span>
+      <h3 style="font-size:16px;">Testing CBO Killed While Still Profitable</h3>
+      <p style="font-size:13px;">Testing CBO's "New Sales ad set" delivered <strong>2.21x ROAS on $2,106</strong> in the last 30d before going non-delivering. That's the second strongest ad set in the account. Why it was paused needs an answer before Phase 3.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h4>Pareto: Where Spend Actually Went in 30 Days</h4>
+  <div class="two-col" style="margin-bottom:24px;">
+    <div>
+      <table class="data-table">
+        <thead><tr><th>Concentration</th><th>Ad Count</th><th>% of Spend</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Top 2 ads</strong></td><td>2 of 82 rows</td><td class="good">50%</td></tr>
+          <tr><td>Top 8 ads</td><td>8 of 82 rows</td><td class="ok">80%</td></tr>
+          <tr><td>Remaining 74 ads</td><td>74 of 82 rows</td><td class="dim">20%</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight amber" style="margin-top:12px;">
+        <strong>Implication:</strong> the account is a pair of creatives wrapped in a lot of learning drag. When one of those two fatigues, which is what we are watching happen, the whole account dips. Risk is structural, not tactical.
+      </div>
+    </div>
+    <div>
+      <table class="data-table">
+        <thead><tr><th>Quality Ranking (30d)</th><th>Ads</th><th>Spend</th><th>Avg ROAS</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Average</strong></td><td>22</td><td>$9,339</td><td class="ok">1.41x</td></tr>
+          <tr><td class="bad">Below Average (bottom 35%)</td><td>3</td><td class="bad">$415</td><td class="bad">0.11x</td></tr>
+          <tr><td class="dim">Unranked (low delivery)</td><td>57</td><td class="dim">$464</td><td class="dim">2.44x</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight" style="margin-top:12px;">
+        <strong>No ad in the account has achieved an "Above Average" Quality Ranking.</strong> Every scaled creative sits at "Average". That is fine, but it caps the ceiling Meta will give on auction wins and CPM advantage.
+      </div>
+    </div>
+  </div>
+
+  <h4>Top Ads by Spend, 30 Days</h4>
+  <table class="data-table">
+    <thead><tr><th>Ad (Naming As-Is)</th><th>Ad Set</th><th>Status</th><th>Spend</th><th>Purch</th><th>ROAS</th><th>CPA</th><th>Freq</th><th>Rank (Q · E · C)</th></tr></thead>
+    <tbody>
+      <tr><td>good</td><td class="dim">New Sales ad set</td><td><span class="badge good"><span class="dot"></span>Active</span></td><td>$5,027</td><td class="good">194</td><td><span class="roas-pill roas-a">1.74x</span></td><td>$25.91</td><td>1.15</td><td class="dim">Avg · Above · Above</td></tr>
+      <tr><td>good</td><td class="dim">New Sales ad set</td><td><span class="badge high"><span class="dot"></span>Not delivering</span></td><td>$1,822</td><td class="good">86</td><td><span class="roas-pill roas-g">2.45x</span></td><td class="good">$21.19</td><td>1.61</td><td class="dim">Avg · Above · Above</td></tr>
+      <tr><td>New sales ad – Copy</td><td class="dim">New Sales ad set – Copy</td><td><span class="badge high"><span class="dot"></span>Not delivering</span></td><td>$920</td><td>34</td><td><span class="roas-pill roas-r">0.70x</span></td><td class="bad">$27.07</td><td>1.41</td><td class="dim">Avg · Above · Above</td></tr>
+      <tr><td>New sales ad – Copy 5</td><td class="dim">New Sales ad set – Copy</td><td><span class="badge high"><span class="dot"></span>Not delivering</span></td><td>$720</td><td>28</td><td><span class="roas-pill roas-r">0.78x</span></td><td>$25.70</td><td>1.86</td><td class="dim">Avg · Above · Above</td></tr>
+      <tr><td>good – Copy</td><td class="dim">New Sales ad set</td><td><span class="badge good"><span class="dot"></span>Active</span></td><td>$448</td><td class="bad">10</td><td><span class="roas-pill roas-r">0.21x</span></td><td class="bad">$44.85</td><td>1.20</td><td class="bad dim">Below Avg</td></tr>
+      <tr><td>New sales ad – Copy 2</td><td class="dim">New Sales ad set – Copy</td><td><span class="badge high"><span class="dot"></span>Not delivering</span></td><td>$284</td><td class="good">17</td><td><span class="roas-pill roas-g">2.07x</span></td><td class="good">$16.73</td><td>1.65</td><td class="dim">Avg · Above · Above</td></tr>
+      <tr><td>New Sales ad – Copy 20</td><td class="dim">New Sales ad set</td><td><span class="badge good"><span class="dot"></span>Active</span></td><td>$224</td><td>9</td><td><span class="roas-pill roas-a">1.44x</span></td><td>$24.85</td><td>1.13</td><td class="dim">Avg · Above · Above</td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight red" style="margin-top:20px;">
+    <strong>The single most damaging ad in the account right now:</strong> "good – Copy" (currently active, Scaling CBO). $448 spent in 30d, $94 revenue, 0.21x ROAS, $44.85 CPA, flagged by Meta as "Below Average, bottom 35% of ads". In 7d it has burned another $311 at 0.23x ROAS. Kill it. It is the single fastest blended-ROAS improvement available and costs nothing to execute.
+  </div>
+</section>
+
+<!-- CREATIVE -->
+<section id="creative">
+  <div class="eyebrow">Phase 3: Creative Assessment and Iteration</div>
+  <h2>Creative Intelligence</h2>
+
+  <h4>Current Winners: What the Data Says Is Working</h4>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px;">
+    <div class="creative-row head">
+      <div>Creative / Hook</div>
+      <div>Format</div>
+      <div>30d Performance</div>
+      <div>Status</div>
+    </div>
+    <div class="creative-row" style="background:rgba(0,196,154,0.03);">
+      <div><div class="cname">"$10K in 30 days re-posting viral reels" (whiteboard UGC)</div><div class="csub">Handwritten proof-led hook. "Just 15 min per day." 1:15 runtime. Challenge framing with scarcity.</div></div>
+      <div class="cval dim" style="text-align:left;">Vertical video</div>
+      <div class="cval"><span class="roas-pill roas-a">Top-2 spend ad</span></div>
+      <div class="cval"><span class="badge good"><span class="dot"></span>Scale</span></div>
+    </div>
+    <div class="creative-row">
+      <div><div class="cname">"POV: You joined my faceless digital product challenge"</div><div class="csub">UGC-style, woman at laptop, text overlay. 0:18. First-person POV reframe.</div></div>
+      <div class="cval dim" style="text-align:left;">UGC vertical</div>
+      <div class="cval"><span class="roas-pill roas-a">Working tier</span></div>
+      <div class="cval"><span class="badge good"><span class="dot"></span>Iterate</span></div>
+    </div>
+    <div class="creative-row">
+      <div><div class="cname">"This is Ashleigh. I helped her launch her faceless business 11 days ago"</div><div class="csub">Third-party case study frame. Screen-recorded. Authority and proof. 0:27.</div></div>
+      <div class="cval dim" style="text-align:left;">Case study UGC</div>
+      <div class="cval"><span class="roas-pill roas-a">Working tier</span></div>
+      <div class="cval"><span class="badge good"><span class="dot"></span>Iterate</span></div>
+    </div>
+    <div class="creative-row">
+      <div><div class="cname">"I get paid $400/week to post faceless reels on IG"</div><div class="csub">Founder or lifestyle shot. Static or near-static. 0:08. Tight specific-number hook.</div></div>
+      <div class="cval dim" style="text-align:left;">Static/short</div>
+      <div class="cval"><span class="roas-pill roas-a">Working tier</span></div>
+      <div class="cval"><span class="badge good"><span class="dot"></span>Iterate</span></div>
+    </div>
+  </div>
+
+  <h4>The Underlying Hook Formula: What Is Actually Converting</h4>
+  <div class="grid-3" style="margin-bottom:32px;">
+    <div class="card">
+      <h4 style="color:var(--teal);">Formula 1: Specific-Number Proof</h4>
+      <p style="font-size:13px;">"$10K in 30 days," "$400/week," "80 to 100 sales daily." Short timeframe, specific outcome. Avoids vague "make money online" tropes. <strong>This is the strongest hook in the account.</strong></p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--teal);">Formula 2: Case Study Framing</h4>
+      <p style="font-size:13px;">"This is Ashleigh. 11 days ago she..." Third-party proof with specific person and specific timeline. Converts better than first-person claim for skeptical audience.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--teal);">Formula 3: Copy-Paste Simplicity</h4>
+      <p style="font-size:13px;">"I'll give you my exact posts... just 15 min per day... no face required." Removes the how barrier. Lands the DFY promise without needing to explain the product.</p>
+    </div>
+  </div>
+
+  <h4>Iteration Roadmap: 5 New Hook Extensions</h4>
+  <table class="data-table" style="margin-bottom:24px;">
+    <thead><tr><th>Concept</th><th>Hook Angle</th><th>Format</th><th>Hypothesis</th><th>Success Metric</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Iteration 1</strong></td><td>"$47.4K in 29 days" (matches LP hero)</td><td class="dim">Whiteboard + screen record</td><td>Message match from LP hero should lift click→purchase</td><td>Click→Purch &gt;3.5%</td></tr>
+      <tr><td><strong>Iteration 2</strong></td><td>"Working mum, 15 min at bedtime"</td><td class="dim">UGC selfie + voiceover</td><td>Matches target persona ICP, female working-parent segment</td><td>CPA &lt;$28</td></tr>
+      <tr><td><strong>Iteration 3</strong></td><td>"Why I don't show my face on IG (and still make $4k/mo)"</td><td class="dim">Founder talking-head</td><td>Directly addresses the the no-face objection, uniqueness of the offer</td><td>CTR &gt;6.5%</td></tr>
+      <tr><td><strong>Iteration 4</strong></td><td>"Is this a scam? I spent $6.95 to find out."</td><td class="dim">UGC review / reaction</td><td>Preempts #1 customer obstacle head-on; low-risk price hook</td><td>Hook rate &gt;40% 3s</td></tr>
+      <tr><td><strong>Iteration 5</strong></td><td>"My first 7 days, exact posts, exact revenue"</td><td class="dim">Screen-record + invoice reveal</td><td>Proof-heavy for skeptics; new angle vs current hook pool</td><td>LPV→Purch &gt;5%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="card teal">
+      <h4>Scale Now</h4>
+      <ul class="check-list green" style="margin-top:8px;">
+        <li><strong>"$10K / 30 days whiteboard":</strong> lift its share. Produce 3 variants (voice-over, new B-roll, new CTA).</li>
+        <li><strong>"POV: you joined my challenge":</strong> new talent, same script. 3 UGC variants in 14 days.</li>
+        <li><strong>"Ashleigh case study":</strong> produce 3 more case studies on same format, different member.</li>
+        <li><strong>"$400/week founder":</strong> expand to $800/wk and $1,200/wk laddered variants.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h4>Kill This Week</h4>
+      <ul class="check-list red" style="margin-top:8px;">
+        <li><strong>"good – Copy"</strong> (active, Scaling CBO): 0.21x ROAS, Below Average quality ranking, $448 already wasted.</li>
+        <li><strong>"New Sales ad – Copy 20":</strong> 0.98x ROAS on $1,297 in the 90d window, Below Average quality.</li>
+        <li><strong>Unnamed "good – Copy – Copy"</strong> variants drawing delivery without purchases.</li>
+        <li><strong>"New sales ad – Copy"</strong> and <strong>"– Copy 5"</strong> in Testing CBO: 0.70x and 0.78x respectively. Already non-delivering, but cleaning library helps.</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h4>Naming Convention: Week 1 Fix, Zero Cost, High Impact</h4>
+  <div class="highlight amber">
+    There are <strong>44 unique ad names in the 30d window, most variants of "good" and "good – Copy – Copy – Copy".</strong> This is not a cosmetic issue. It destroys the ability to analyse creative at scale, prevents hook/angle/format aggregation, and means no-one inheriting this account can read what they are looking at. Mandatory format going forward: <code style="background:var(--surface2);padding:2px 8px;border-radius:4px;color:var(--text);font-size:12px;">[Hook]_[Angle]_[Format]_[Talent]_[Iteration]</code>. For example: <code style="background:var(--surface2);padding:2px 8px;border-radius:4px;color:var(--text);font-size:12px;">10K30Days_ProofLed_Whiteboard_Dylan_v3</code>. Applied retroactively to current inventory in Week 1.
+  </div>
+</section>
+
+<!-- FUNNEL -->
+<section id="funnel">
+  <div class="eyebrow">Phase 4: Funnel Health</div>
+  <h2>Where The Money Leaks</h2>
+
+  <div class="two-col asym" style="margin-bottom:32px;">
+    <div>
+      <h4>Scaling CBO Funnel, 30 Days</h4>
+      <div class="funnel-viz" style="margin-top:16px;">
+        <div class="funnel-step" style="background:var(--surface);border-radius:8px 8px 0 0;border:1px solid var(--border);">
+          <div><div class="funnel-label">Impressions</div><div class="funnel-rate">At $66.62 CPM</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--white)">86,548</div><div class="funnel-rate">100%</div></div>
+        </div>
+        <div class="funnel-gap"></div>
+        <div class="funnel-step" style="background:var(--surface);border:1px solid var(--border);">
+          <div><div class="funnel-label">Link Clicks</div><div class="funnel-rate">CTR 6.20%, healthy</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--teal)">5,362</div><div class="funnel-rate">6.2% of imps</div></div>
+        </div>
+        <div class="funnel-gap"></div>
+        <div class="funnel-step" style="background:var(--surface);border:1px solid var(--border);">
+          <div><div class="funnel-label">Landing Page Views</div><div class="funnel-rate">85% click to LPV is strong</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--teal)">4,559</div><div class="funnel-rate">85.0% of clicks</div></div>
+        </div>
+        <div class="funnel-gap"></div>
+        <div class="funnel-step" style="background:rgba(245,166,35,0.05);border:1px solid rgba(245,166,35,0.25);">
+          <div><div class="funnel-label">LPV → Purchase</div><div class="funnel-rate" style="color:var(--amber)">4.69%, room to grow</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--amber)">214</div><div class="funnel-rate" style="color:var(--amber)">4.69% of LPV</div></div>
+        </div>
+        <div class="funnel-gap"></div>
+        <div class="funnel-step" style="background:rgba(255,77,77,0.04);border:1px solid rgba(255,77,77,0.25);border-radius:0 0 8px 8px;">
+          <div><div class="funnel-label">7-Day Rate</div><div class="funnel-rate" style="color:var(--red);">Collapse in progress</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--red)">3.73%</div><div class="funnel-rate" style="color:var(--red)">vs 5.65% prior wk</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h4>Leak Rankings</h4>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+        <div class="card" style="padding:16px 18px;">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Leak 1: LPV to Purchase</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Biggest loss by volume and trend</div>
+          <div style="font-size:12px;color:var(--text);">At 4.69% conversion a $6.95 offer should clear. A 1pp lift equals <strong>roughly 42 extra purchases per month</strong> on current traffic.</div>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Leak 2: Click to LPV</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Silent 15% loss</div>
+          <div style="font-size:12px;color:var(--text);">85% click to LPV is roughly 5pp below what a fast page should give. The 6s mobile LCP explains a meaningful chunk of that.</div>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Leak 3: Upsell Chain</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Not visible in data, but material</div>
+          <div style="font-size:12px;color:var(--text);">Pixel AOV $39.56 vs client-stated $28 suggests upsell is firing. Testing order-bump mechanics is the next quarter's lever.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4>Funnel Rates, All Ad Sets (30 Days)</h4>
+  <table class="data-table">
+    <thead><tr><th>Ad Set</th><th>Clicks</th><th>LPV</th><th>Purch</th><th>CTR Link</th><th>Click→LPV</th><th>LPV→Purch</th><th>Click→Purch</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Scaling CBO / New Sales</strong></td><td>5,362</td><td>4,559</td><td>214</td><td class="good">6.20%</td><td class="good">85.0%</td><td class="ok">4.69%</td><td class="ok">3.99%</td></tr>
+      <tr><td>Testing CBO / New Sales – Copy</td><td>3,257</td><td>2,727</td><td>95</td><td class="ok">3.30%</td><td class="good">83.7%</td><td class="bad">3.48%</td><td class="bad">2.92%</td></tr>
+      <tr><td>Testing CBO / New Sales</td><td>2,785</td><td>2,333</td><td>95</td><td class="ok">4.09%</td><td class="good">83.8%</td><td class="ok">4.07%</td><td class="ok">3.41%</td></tr>
+      <tr><td class="dim">High-Converting Ls (30d total)</td><td class="dim">20</td><td class="dim">15</td><td class="dim">n/a</td><td class="dim">5.62%</td><td class="dim">75.0%</td><td class="dim">n/a</td><td class="dim">n/a</td></tr>
+    </tbody>
+  </table>
+  <div class="highlight amber" style="margin-top:16px;">
+    High-Converting LS burned $31.43 in 30d for 20 clicks and zero purchases. Either just launched (unpublished edits were flagged on the screenshot), or mis-configured. Worth verifying before the next phase of strategy.
+  </div>
+</section>
+
+<!-- LANDING PAGE -->
+<section id="lp">
+  <div class="eyebrow">Phase 5: Landing Page CRO</div>
+  <h2>LP Audit: go.facelessreelslab.com/join3</h2>
+
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="stat-box"><div class="stat-val r">49</div><div class="stat-label">Mobile Performance</div><div class="stat-sub">PageSpeed Insights</div></div>
+    <div class="stat-box"><div class="stat-val r">6.0s</div><div class="stat-label">Mobile LCP</div><div class="stat-sub">Good = &lt;2.5s</div></div>
+    <div class="stat-box"><div class="stat-val a">10.7 MB</div><div class="stat-label">Mobile Payload</div><div class="stat-sub">Target &lt;1.5 MB</div></div>
+    <div class="stat-box"><div class="stat-val a">640ms</div><div class="stat-label">Total Blocking Time</div><div class="stat-sub">Target &lt;200ms</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:32px;">
+    <div>
+      <h4>Above-the-Fold Message Match</h4>
+      <div class="card" style="margin-top:8px;">
+        <p style="font-size:13px;"><strong>LP Hero:</strong> "Copy My Faceless DFY System and Make $200 a day Re-Posting Viral Videos On IG (Guaranteed)"</p>
+        <p style="font-size:13px; margin-top:8px;"><strong>Ad promise:</strong> "Exact posts I use to generate 80–100 sales daily." "I get paid $400/week." "$10K in 30 days."</p>
+        <p style="font-size:13px; margin-top:8px;"><strong>LP sub-promise:</strong> "How I Went From $0 to $47.4K in Just 29 Days Selling A Simple Digital Product!"</p>
+      </div>
+      <div class="highlight amber" style="margin-top:12px;">
+        <strong>Ads promise challenge, copy-paste, and daily sales.</strong> LP hero delivers a different outcome frame ($200/day, viral reposting, guarantee). The sub-promise ($47.4K in 29 days) is closer to ad messaging. <strong>Fix:</strong> swap hero to lead with "29 days to $47.4K" and keep "$200/day" as secondary proof. Direct message match to the strongest ad hook variant.
+      </div>
+    </div>
+    <div>
+      <h4>Offer Stack Audit</h4>
+      <div class="card" style="margin-top:8px;">
+        <p style="font-size:13px;"><strong>Stated value:</strong> $1,580 (6 bundled components).</p>
+        <p style="font-size:13px; margin-top:8px;"><strong>Discount frame:</strong> "Starter Discount for 95% OFF → $6.95."</p>
+        <p style="font-size:13px; margin-top:8px;"><strong>Urgency:</strong> "Delivered instantly, start setup in the next 5 minutes."</p>
+      </div>
+      <div class="highlight" style="margin-top:12px;">
+        The offer stack is dense and reads as value. The 95%-off framing on a tripwire is credible at this price. <strong>Weak points:</strong> no risk reversal copy visible, no FAQ above the fold, no sticky CTA on long scroll, testimonials block dominated by screenshots rather than first-person text.
+      </div>
+    </div>
+  </div>
+
+  <h4>Prioritised Fix List, Ranked By Expected Impact</h4>
+  <div style="margin-top:16px;">
+    <div class="fix-row">
+      <span class="fix-tag now">Pre-Launch</span>
+      <div class="fix-text"><strong>Mobile LCP 6.0s to under 2.5s.</strong> 10.7 MB mobile payload is the single biggest drag on the click-to-LPV leak. Compress the 12+ hero images to WebP, defer non-critical JS (3.5s execution time), remove render-blocking requests (est. 1.35s savings), set font-display to swap (est. 220ms). 80% of traffic is mobile, and this is the highest-impact fix available.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Pre-Launch</span>
+      <div class="fix-text"><strong>Message-match hero to winning ad hook.</strong> The $10K-in-30-days whiteboard ad is the top-2 spender. The LP hero promises $200/day. Subtext on the LP ($47.4K in 29 days) is much closer to ad promise and is visually buried. Promote it to hero. Removes the click-to-read mismatch that kills 20 to 30% of warm clicks silently.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Pre-Launch</span>
+      <div class="fix-text"><strong>Add sticky CTA bar: "Get Instant Access $6.95".</strong> The LP is long-scroll with no persistent buy button. Mobile buyers mid-read have nowhere to act. Add sticky bottom bar on mobile with teal background and clear price. Expected 5 to 10% completion lift.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Pre-Launch</span>
+      <div class="fix-text"><strong>Fix indexing block.</strong> SEO score 58 because "Page is blocked from indexing." On a paid-traffic-only LP that is fine, but lose the meta robots noindex if brand traffic is ever expected. Zero ad impact, tidiness fix.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">Week 1</span>
+      <div class="fix-text"><strong>Rework the 5-star social proof block.</strong> Currently a visual wall of screenshots. Add 3 specific written testimonials with named person and outcome ("Ashleigh, $2k in first 11 days") matched to the Ashleigh ad creative. Creates message continuity from ad to LP to proof.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">Week 1</span>
+      <div class="fix-text"><strong>Add explicit risk reversal.</strong> "If it doesn't work in 10 days, message us and we refund your $6.95". At this price the refund liability is trivial but the friction removal is significant. Place directly under the CTA button.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">Week 1</span>
+      <div class="fix-text"><strong>Move FAQ above checkout.</strong> The FAQ block sits at the bottom of the page. FAQs exist to kill objections before the purchase decision. Move them above or beside the checkout form. Low-effort, testable impact on LPV to Purchase rate.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">Week 1</span>
+      <div class="fix-text"><strong>Image alt tags and list semantic markup.</strong> Accessibility score 83, mostly missing alts and malformed lists. Low revenue impact but affects Meta's page-quality scoring and ultimately CPM.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag month">Month 1</span>
+      <div class="fix-text"><strong>A/B test shortened LP vs current.</strong> Current LP is long-scroll VSL-style. At $6.95 tripwire price, impulse purchase dominates. Test a stripped-down single-screen mobile variant: hero, 3 bullet benefits, stack, CTA. If it beats current on LPV to Purchase, new control.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag month">Month 1</span>
+      <div class="fix-text"><strong>Checkout order bump stress-test.</strong> Pixel AOV ($39.56) is higher than client-reported AOV ($28). Upsell is firing. Audit the upsell screens for conversion leak and test a single order bump at the main checkout (bundle with a related $27 product) to lift AOV by 10 to 15% at zero ad cost.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking">
+  <div class="eyebrow">Phase 6: Conversion Tracking Audit</div>
+  <h2>Tracking & Event Quality</h2>
+
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="stat-box"><div class="stat-val t">8.3/10</div><div class="stat-label">Purchase EMQ</div><div class="stat-sub">CAPI active</div></div>
+    <div class="stat-box"><div class="stat-val a">5.2/10</div><div class="stat-label">PageView EMQ</div><div class="stat-sub">Update recommended</div></div>
+    <div class="stat-box"><div class="stat-val">140</div><div class="stat-label">Purchases (7d)</div><div class="stat-sub">Via Conversions API</div></div>
+    <div class="stat-box"><div class="stat-val a">2 of 3</div><div class="stat-label">Ad sets using CAPI</div><div class="stat-sub">Not account-wide</div></div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:24px;">
+    <div>
+      <h4>What's Working</h4>
+      <ul class="check-list green" style="margin-top:8px;">
+        <li>Purchase event firing via Meta Pixel + Conversions API, EMQ 8.3/10</li>
+        <li>"Seven Labs Hyros Conversions Pixel" correctly assigned to Scaling CBO at the ad-set level</li>
+        <li>Purchase is the optimisation event, correctly prioritised in AEM</li>
+        <li>Conversion location: Website (correct), Standard attribution</li>
+        <li>Call + Submit Application events also firing with good match quality</li>
+      </ul>
+    </div>
+    <div>
+      <h4>What Needs Fixing</h4>
+      <ul class="check-list amber" style="margin-top:8px;">
+        <li><strong>PageView EMQ 5.2/10:</strong> missing hashed email, phone, external_id, fbp, fbc, and client_ip. Pushes optimisation model quality down.</li>
+        <li><strong>OrderFormPurchase also firing</strong> (9 events in the 7-day window, pixel-only, flagged by Meta). Deduplication and AEM priority need auditing before launch.</li>
+        <li><strong>CAPI present on only 2 of 3 purchase ad sets:</strong> High-Converting LS appears to lack server-side events.</li>
+        <li><strong>Dataset serves 57+ websites:</strong> not a problem in itself, but pixel hygiene becomes critical in shared setups.</li>
+        <li><strong>Event activities chart shows "no activity"</strong> despite events firing. UI display issue or data integrity flag worth verifying.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight amber">
+    <strong>The highest-impact tracking lift available:</strong> PageView EMQ from 5.2 to 8+ by passing hashed user parameters at the pixel layer (email, phone, external_id, client IP, user agent, fbp, fbc). This directly improves Meta's ability to model and optimise, and usually delivers a 10 to 20% CPA improvement on its own within 2 weeks of deployment. Cannot be skipped before spend scaling.
+  </div>
+</section>
+
+<!-- COMPETITOR -->
+<section id="competitor">
+  <div class="eyebrow">Phase 7: Competitor Teardown</div>
+  <h2>Iman Gadzhi: Active Library Analysis</h2>
+
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="stat-box"><div class="stat-val">1,900+</div><div class="stat-label">Active Ads in Library</div><div class="stat-sub">At time of audit</div></div>
+    <div class="stat-box"><div class="stat-val t">5-Day</div><div class="stat-label">Live Challenge Funnel</div><div class="stat-sub">event.monetise.com</div></div>
+    <div class="stat-box"><div class="stat-val a">Apr 26</div><div class="stat-label">Next Cohort Launch</div><div class="stat-sub">6 days from audit</div></div>
+    <div class="stat-box"><div class="stat-val">$0</div><div class="stat-label">Front-End Price</div><div class="stat-sub">Monetises backend</div></div>
+  </div>
+
+  <h4>Creative Pattern Breakdown</h4>
+  <table class="data-table" style="margin-bottom:32px;">
+    <thead><tr><th>Hook Archetype</th><th>Approx Share</th><th>Format</th><th>Angle / Proof Mechanism</th><th>Adaptable for FRL?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>"You've been lied to"</strong></td><td class="dim">approx 40%</td><td>Founder vertical video</td><td>Authority reframe plus "AI builds the business for practically nothing"</td><td><span class="badge good"><span class="dot"></span>Yes</span></td></tr>
+      <tr><td><strong>"$23,000,000"</strong></td><td class="dim">approx 25%</td><td>Founder vertical video</td><td>Specific revenue flex, past challenge results, social proof</td><td><span class="badge medium"><span class="dot"></span>Partial</span></td></tr>
+      <tr><td><strong>Static "START MAKING MONEY ONLINE"</strong></td><td class="dim">approx 15%</td><td>Dark text-over-image</td><td>Cheap to produce, text-heavy, direct CTA, price-low variant</td><td><span class="badge good"><span class="dot"></span>Yes</span></td></tr>
+      <tr><td><strong>Case study / member result</strong></td><td class="dim">approx 10%</td><td>Screen-record or testimonial</td><td>Third-party proof. "College graduates earning..."</td><td><span class="badge good"><span class="dot"></span>Yes</span></td></tr>
+      <tr><td><strong>"Work-from-home mum" angles</strong></td><td class="dim">approx 10%</td><td>UGC-style vertical</td><td>"You chose to be home with your kids... you didn't choose to give up income"</td><td><span class="badge good"><span class="dot"></span>Yes, strong ICP match</span></td></tr>
+    </tbody>
+  </table>
+
+  <h4>What Gadzhi Is Doing That FRL Is Not</h4>
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="card">
+      <h4 style="color:var(--teal);">Iteration at industrial scale</h4>
+      <p style="font-size:13px;">1,900 active ads from the same hook cluster, with dozens of B-roll, opener, thumbnail, and CTA permutations per concept. FRL currently runs around 8 creatives across 2 ad sets. The volume advantage alone compounds.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--teal);">Free live event as the FOF entry</h4>
+      <p style="font-size:13px;">$0 entry vs FRL's $6.95. Gadzhi absorbs acquisition cost entirely and monetises backend. FRL's tripwire is lower-friction to scale on paid, but the live event builds pre-sell that a static LP cannot match.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--teal);">Cheap static-dark creative as a cost-floor</h4>
+      <p style="font-size:13px;">15% of Gadzhi's active library is text-over-dark-image statics. CPM on these is a fraction of vertical video and they work as retargeting / reminder units. FRL has zero static inventory.</p>
+    </div>
+  </div>
+
+  <div class="highlight amber">
+    <strong>Strategic context, not panic.</strong> Gadzhi's Apr 26 launch will compress Meta CPMs in the "make money online" audience for 2 to 3 weeks post-launch. He will outbid on the shared interest segments. Our priority: (1) ship the creative refresh and LP fixes before Apr 26, (2) lean into the "no face required" and "working mum 15 mins a day" angles that differentiate FRL from Gadzhi's founder-led positioning, (3) expect CPM inflation of 10 to 20% during his launch window and pre-plan a brief hold-steady phase if ROAS dips, rather than scaling into the headwind.
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="eyebrow">Phase 8: Go-Forward Strategy</div>
+  <h2>Account Architecture & Funnel Design</h2>
+
+  <h4>Campaign Structure: Before vs After</h4>
+  <div class="two-col" style="margin-bottom:32px;">
+    <div class="card red">
+      <h4 style="color:var(--red);">Current Structure</h4>
+      <ul class="check-list red" style="margin-top:8px;">
+        <li><strong>3 active campaigns, 3 ad sets:</strong> Scaling CBO, Testing CBO (off), High-Converting LS ($31 spend)</li>
+        <li><strong>One ad set per campaign holds 22 ads:</strong> "New Sales ad set" in Scaling CBO</li>
+        <li><strong>17-country geo blend</strong> in a single ad set: US, UK, AU, Western Europe, Singapore</li>
+        <li><strong>Advantage+ audience on, Advantage+ placements off:</strong> leaving performance on the table</li>
+        <li><strong>Ad naming broken:</strong> "good – Copy – Copy – Copy"</li>
+        <li><strong>$175/day CBO</strong> against stated $300 to $500 daily budget</li>
+      </ul>
+    </div>
+    <div class="card teal">
+      <h4>Target Structure: Week 1 Rebuild</h4>
+      <ul class="check-list green" style="margin-top:8px;">
+        <li><strong>3 campaigns:</strong> TOF Cold (Sales, broad), MOF Warm Retargeting, Creative Testing</li>
+        <li><strong>Geo-tiered ad sets:</strong> Tier 1 US, UK, AU, CA. Tier 2 Western Europe. Tier 3 rest. CPM and AOV differ enough to warrant separation.</li>
+        <li><strong>Advantage+ placements on</strong> for TOF, manual control on retargeting</li>
+        <li><strong>Max 5 ads per ad set:</strong> force meaningful testing, cut learning drag</li>
+        <li><strong>Ad naming enforced:</strong> Hook_Angle_Format_Talent_Iteration</li>
+        <li><strong>$350/day baseline</strong> with automated rules for scale and kill</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>Budget Allocation: 3-Campaign Split</h4>
+  <table class="data-table" style="margin-bottom:24px;">
+    <thead><tr><th>Campaign</th><th>Role</th><th>Budget Share</th><th>Daily $</th><th>Optimisation Event</th><th>Min ROAS</th></tr></thead>
+    <tbody>
+      <tr><td><strong>TOF Cold Sales</strong></td><td class="dim">Prospecting at scale</td><td class="good">70%</td><td>$245</td><td>Purchase (CAPI)</td><td>1.3x gate / 1.5x target</td></tr>
+      <tr><td><strong>MOF Warm Retargeting</strong></td><td class="dim">LPV + VV75 + ATC audiences</td><td class="ok">20%</td><td>$70</td><td>Purchase (CAPI)</td><td>2.5x gate</td></tr>
+      <tr><td><strong>Creative Testing</strong></td><td class="dim">ABO, 3 new concepts/week</td><td>10%</td><td>$35</td><td>Purchase / LPV dual</td><td>Cost-per-result rule</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Testing & Decision Framework</h4>
+  <div class="grid-3" style="margin-bottom:24px;">
+    <div class="card">
+      <h4 style="color:var(--teal);">Creative Cadence</h4>
+      <p style="font-size:13px;">3 net-new ads entering test each week. 5 iteration variants from current winners each week. Kill gate: ad sets under 0.8x ROAS after $100 spend and 50 LPV, or under 1.0x after $250.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--teal);">Scale Rules</h4>
+      <p style="font-size:13px;">Only scale ad sets with 1.5x or higher ROAS over 3 consecutive days. Scale by 20% every 48h, never more. If ROAS dips below 1.2x post-scale, revert to prior budget within 24h.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--teal);">Statistical Rigour</h4>
+      <p style="font-size:13px;">Minimum $100 per test-ad or 30 LPV before kill decision. Minimum 3 days before scale. No mid-day edits once inside learning phase. Weekly review every Monday.</p>
+    </div>
+  </div>
+
+  <h4>KPI Scorecard</h4>
+  <table class="data-table">
+    <thead><tr><th>KPI</th><th>Current</th><th>Week 4 Target</th><th>Week 12 Target</th><th>Non-Negotiable Floor</th></tr></thead>
+    <tbody>
+      <tr><td>Front-End ROAS (blended)</td><td class="bad">0.66x (7d)</td><td>1.5x</td><td class="good">2.0x+</td><td>1.0x</td></tr>
+      <tr><td>CPA (blended)</td><td class="bad">$35.33</td><td>$25</td><td class="good">$20</td><td>$32 (breakeven)</td></tr>
+      <tr><td>CTR (link)</td><td class="good">6.20%</td><td>6.5%</td><td>7.0%+</td><td>4.0%</td></tr>
+      <tr><td>LPV → Purchase</td><td class="ok">4.69%</td><td>6.0%</td><td class="good">8.0%+</td><td>3.5%</td></tr>
+      <tr><td>Frequency</td><td>1.84 (30d)</td><td>&lt;2.0</td><td>&lt;2.5</td><td>3.0 hard ceiling</td></tr>
+      <tr><td>CPM</td><td>$66.62</td><td>&lt;$60</td><td>&lt;$55</td><td>$80 ceiling</td></tr>
+      <tr><td>Daily Spend</td><td>$348 (7d avg)</td><td>$500</td><td class="good">$800 to $1,000</td><td>n/a</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 90-DAY LAUNCH PLAN -->
+<section id="launch">
+  <div class="eyebrow">Phase 8 continued: First 90 Days</div>
+  <h2>The 90-Day Roadmap</h2>
+
+  <div class="phase-row" style="margin-bottom:32px;">
+    <div class="phase-card active">
+      <div class="phase-num">01</div>
+      <div><span class="phase-tag">Weeks 1–2</span></div>
+      <div class="phase-title">Foundations</div>
+      <div class="phase-timeline">Days 1–14 · Spend held at $300/day</div>
+      <ul class="check-list" style="font-size:12px;">
+        <li><strong>Kill</strong> "good – Copy" and underperforming variants</li>
+        <li><strong>LP rebuild:</strong> LCP to under 2.5s, sticky CTA, message match</li>
+        <li><strong>Rename</strong> all ads to Hook_Angle_Format_Talent_version</li>
+        <li><strong>PageView EMQ</strong> fix: pass hashed user parameters</li>
+        <li><strong>Rebuild structure:</strong> 3 campaigns, geo-tiered ad sets</li>
+        <li><strong>Creative brief:</strong> 5 new hooks in production</li>
+      </ul>
+      <div class="phase-kpi">Exit: LP under 2.5s LCP, EMQ 8+, structure live</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">02</div>
+      <div><span class="phase-tag p2">Weeks 3–4</span></div>
+      <div class="phase-title">Initial Launch</div>
+      <div class="phase-timeline">Days 15–30 · $300 → $500/day</div>
+      <ul class="check-list" style="font-size:12px;">
+        <li><strong>Launch new 3-campaign structure</strong> at 70/20/10 split</li>
+        <li><strong>Test 5 new creatives</strong> (1 per day, rolling)</li>
+        <li><strong>Retargeting stack live:</strong> VV75, LPV, ATC audiences</li>
+        <li><strong>Monitor Gadzhi launch impact</strong> on CPMs from Apr 26</li>
+        <li><strong>Hold scale if CPM above $75</strong> during his live-event window</li>
+        <li><strong>Weekly review</strong> every Monday, full KPI scorecard</li>
+      </ul>
+      <div class="phase-kpi">Exit: 1.3x+ ROAS sustained, CPA &lt;$28</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">03</div>
+      <div><span class="phase-tag p3">Weeks 5–8</span></div>
+      <div class="phase-title">Scale Winners</div>
+      <div class="phase-timeline">Days 31–60 · $500 → $800/day</div>
+      <ul class="check-list" style="font-size:12px;">
+        <li><strong>Compound winners:</strong> 20% every 48h at 1.5x+ ROAS</li>
+        <li><strong>Kill ads below 0.8x</strong> after $100 spend</li>
+        <li><strong>Expand creative pool:</strong> 3 new per week cadence</li>
+        <li><strong>Geo optimisation:</strong> isolate Tier 1 winners, scale separately</li>
+        <li><strong>LP A/B test:</strong> short-form variant vs current</li>
+        <li><strong>Order bump test</strong> at checkout for AOV lift</li>
+      </ul>
+      <div class="phase-kpi">Exit: 1.5x ROAS at $800/day sustained</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">04</div>
+      <div><span class="phase-tag p4">Weeks 9–12</span></div>
+      <div class="phase-title">Compound & Unlock</div>
+      <div class="phase-timeline">Days 61–90 · $800 → $1,200/day</div>
+      <ul class="check-list" style="font-size:12px;">
+        <li><strong>Expand to international Tier 2</strong> if Tier 1 is stable</li>
+        <li><strong>Advantage+ Shopping Campaign test</strong> in parallel</li>
+        <li><strong>Value-based optimisation:</strong> feed LTV signals back to Meta</li>
+        <li><strong>Content ladder:</strong> drive upsell and higher-ticket backend</li>
+        <li><strong>Creative pool audit:</strong> which ad archetypes compound best?</li>
+        <li><strong>Next quarter plan</strong> based on 90-day learning</li>
+      </ul>
+      <div class="phase-kpi">Exit: 1.8–2.0x ROAS at $1,000+/day</div>
+    </div>
+  </div>
+
+  <h4>90-Day Forecast: Conservative, Realistic, Stretch</h4>
+  <table class="data-table">
+    <thead><tr><th>Scenario</th><th>Avg Daily Spend</th><th>90d Spend</th><th>Avg ROAS</th><th>90d Revenue</th><th>Purchases</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Conservative</strong></td><td>$500</td><td>$45,000</td><td class="ok">1.4x</td><td>$63,000</td><td class="dim">approx 1,590</td></tr>
+      <tr><td><strong>Realistic</strong></td><td>$750</td><td>$67,500</td><td class="good">1.7x</td><td>$114,750</td><td class="dim">approx 2,900</td></tr>
+      <tr><td><strong>Stretch</strong></td><td>$1,000</td><td>$90,000</td><td class="good">2.0x+</td><td>$180,000+</td><td class="dim">approx 4,550</td></tr>
+    </tbody>
+  </table>
+  <div class="highlight" style="margin-top:16px;">
+    <strong>Assumptions:</strong> Creative refresh ships on time. LP LCP is fixed in Week 1. No account restrictions or payment blocks. Gadzhi launch causes roughly a 2-week CPM bump priced into the conservative scenario. AOV holds at the pixel-observed $39.56 blended across front-end and upsell. Backend conversion rates hold.
+  </div>
+</section>
+
+<!-- RISKS & IMMEDIATE NEXT STEPS -->
+<section id="next">
+  <div class="eyebrow">Immediate Execution</div>
+  <h2>Pre-Launch Checklist</h2>
+
+  <h4>Week 1: Must Complete Before Scale</h4>
+  <div style="margin-top:16px; margin-bottom:32px;">
+    <div class="fix-row">
+      <span class="fix-tag now">Day 1</span>
+      <div class="fix-text"><strong>Kill "good – Copy" in Scaling CBO.</strong> 0.21x ROAS, Below Average quality, burning $40+/day. This single action removes the biggest blended-ROAS drag overnight.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Day 1</span>
+      <div class="fix-text"><strong>Clarify Testing CBO pause.</strong> Why was this ad set set to non-delivering despite 2.21x ROAS on $2,106? If it was cost-cap auto-pause, re-launch. If deliberate, document the reason.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Days 2–3</span>
+      <div class="fix-text"><strong>Fix mobile LP performance.</strong> Compress hero images to WebP (est. 275KB savings), defer non-critical JS, add font-display swap, preload LCP image. Target mobile Performance 75 or higher and LCP under 2.5s before new campaigns launch.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Days 2–3</span>
+      <div class="fix-text"><strong>Promote LP hero to match ad promise.</strong> Lead with "$47.4K in 29 days", a direct quote from the currently-working whiteboard ad. Current "$200/day re-posting" hero does not match the winning creative.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Days 3–4</span>
+      <div class="fix-text"><strong>Pass hashed user parameters to Pixel.</strong> PageView EMQ from 5.2 to 8+ by including email, phone, fbp, fbc, external_id, client IP, user agent. Typical 10 to 20% CPA improvement after 14 days of learning.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Days 4–5</span>
+      <div class="fix-text"><strong>Rename every ad, ad set, and campaign.</strong> Hook_Angle_Format_Talent_Iteration convention. Non-negotiable. Makes all subsequent analysis possible.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Days 5–7</span>
+      <div class="fix-text"><strong>Rebuild account into 3-campaign architecture.</strong> TOF Cold, MOF Warm, Creative Testing. Geo-tiered ad sets. Advantage+ placements on. Max 5 ads per ad set at launch.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Days 5–7</span>
+      <div class="fix-text"><strong>Production brief for 5 new creatives.</strong> "$47.4K in 29 days" (message-match), "Working mum 15 min", "Why I do not show my face", "Is this a scam? I spent $6.95 to find out", "My first 7 days exact posts". One shoot day.</div>
+    </div>
+  </div>
+
+  <h4>Risks and Mitigations</h4>
+  <div class="grid-3" style="margin-bottom:32px;">
+    <div class="card red">
+      <h4 style="color:var(--red);">Risk 1: Gadzhi CPM bump</h4>
+      <p style="font-size:13px;">Apr 26 launch will compress auction. Mitigation: hold daily spend ceiling at $500 during his live-event window (Apr 26 to May 6). Lean on retargeting stack where his bid pressure does not land.</p>
+    </div>
+    <div class="card amber">
+      <h4 style="color:var(--amber);">Risk 2: Creative production bottleneck</h4>
+      <p style="font-size:13px;">The 90-day forecast depends on a sustainable 3-new-ads-per-week cadence. Mitigation: lock a shoot day every 2 weeks, batch-produce 6 variants per session. UGC creator pipeline established in Week 2.</p>
+    </div>
+    <div class="card amber">
+      <h4 style="color:var(--amber);">Risk 3: AOV divergence</h4>
+      <p style="font-size:13px;">Pixel AOV $39.56 vs reported $28 vs 7d-derived $23.48. Mitigation: reconcile Meta Pixel, Hyros, and Stripe numbers in Week 1. Front-end economics change materially depending on which is real.</p>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div style="width:3px; align-self:stretch; background:var(--teal); border-radius:2px; flex-shrink:0;"></div>
+    <div class="verdict-body">
+      <h3>Final Verdict: Good Bones, Recent Break, Clear Path</h3>
+      <p>Faceless Reels Lab has a <strong>working offer at a well-priced tripwire, a validated creative formula, a functioning backend AOV, and a 90-day base of 2.12x blended ROAS</strong>. The 7-day collapse to 0.66x is a fatigue-plus-page-speed event, not a fundamental break. It is recent, contained, and solvable. The 1.5x front-end ROAS target is achievable inside 30 days of disciplined execution: kill the one drag ad, fix the page, ship five new creatives, restructure the account into proper cold, warm, and test architecture, and weight weekly reviews over intra-day panic. The Iman Gadzhi Apr 26 launch is a short-term headwind, not a moat. FRL's differentiation on "no face required" and the lower-friction $6.95 tripwire stays defensible if creative production keeps pace.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;padding:28px 32px;background:var(--surface);border:1px solid var(--border);border-radius:12px;text-align:center;">
+    <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;">Prepared by</div>
+    <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--white);margin-bottom:4px;">Your Marketing Partners</div>
+    <div style="font-size:14px;color:var(--muted);">Meta Ads Strategic Foundation · 20 April 2026</div>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted2);">Confidential. Faceless Reels Lab. Not for distribution.</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
